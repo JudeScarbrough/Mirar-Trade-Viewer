@@ -1,129 +1,89 @@
 # Mirar - Real-Time Trading Position Viewer
 
-<div align="center">
+A professional, full-stack application for real-time monitoring and analysis of trading positions. Built with React, Express, and WebSocket technology to provide traders and analysts with comprehensive position tracking, live price updates, and advanced filtering capabilities.
 
-![Mirar Logo](https://img.shields.io/badge/Mirar-Trade%20Viewer-7877c6?style=for-the-badge&logo=chart-line&logoColor=white)
+## Features
 
-**A professional, full-stack application for real-time monitoring and analysis of trading positions**
+### Real-Time Position Monitoring
+- Live WebSocket integration for instant position updates
+- Automatic position tracking and database persistence
+- Support for both open and closed positions
+- Real-time unrealized PnL calculations for open positions
 
-[Features](#-features) • [Quick Start](#-quick-start) • [Documentation](#-documentation) • [API Reference](#-api-reference)
+### Advanced Filtering System
+- Multi-select dropdown filters for categories, assets, base currencies, and directions
+- Client-side filtering for instant results
+- Visual indicators showing active filter counts
+- Dynamic filter options based on available data
 
-</div>
+### Position Management
+- Detailed position cards with comprehensive metrics
+- Entry and exit price tracking
+- Separate entry and exit fee tracking
+- Duration calculations for closed positions
+- Price change percentages with color-coded indicators
+- Support for both long and short positions
 
----
+### User Interface
+- Responsive design optimized for desktop and mobile
+- Modern dark theme with gradient accents
+- Independent scrolling panels for open and closed positions
+- Professional header with connection and database controls
+- Smooth animations and transitions
 
-## 📋 Overview
-
-**Mirar** is a modern, real-time trading position dashboard built with React, Express, and WebSocket technology. It provides traders and analysts with a comprehensive view of their open and closed positions, featuring live price updates, advanced filtering, and detailed profit/loss calculations.
-
-### Key Highlights
-
-- 🔄 **Real-Time Updates**: WebSocket integration for instant position updates and live PnL calculations
-- 📊 **Advanced Filtering**: Multi-select filters with dropdown interface for categories, assets, bases, and directions
-- 💹 **Live PnL Tracking**: Real-time unrealized profit/loss calculations for open positions
-- 🎨 **Modern UI**: Beautiful, responsive design with intuitive user experience
-- 🗄️ **Persistent Storage**: SQLite database for reliable data persistence
-- 🔌 **Flexible Integration**: Connect to any WebSocket trading data source
-
----
-
-## ✨ Features
-
-### Core Functionality
-
-- **Real-Time Position Monitoring**
-  - Live updates via WebSocket connections
-  - Automatic position tracking and database persistence
-  - Support for open and closed positions
-
-- **Advanced Filtering System**
-  - Multi-select dropdown filters for:
-    - Category (crypto, forex, stocks, etc.)
-    - Asset (BTC, ETH, EUR, etc.)
-    - Base currency (USDT, USD, etc.)
-    - Direction (long/short)
-  - Client-side filtering for instant results
-  - Visual indicators showing active filter counts
-
-- **Live PnL Calculation**
-  - Real-time unrealized PnL for open positions
-  - Automatic updates on price changes
-  - Color-coded profit/loss indicators
-  - Support for both long and short positions
-
-- **Position Management**
-  - Detailed position cards with all relevant metrics
-  - Entry/exit price tracking
-  - Fee tracking (entry and exit fees)
-  - Duration calculations
-  - Price change percentages
-
-- **User Interface**
-  - Responsive design for desktop and mobile
-  - Dark theme with gradient accents
-  - Smooth animations and transitions
-  - Independent scrolling panels
-  - Professional header with connection controls
-
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
-
-- **Node.js** (v18 or higher)
-- **Python** (v3.8 or higher) - for mock WebSocket server
-- **npm** or **yarn**
+- Node.js (v18 or higher)
+- Python (v3.8 or higher) - for mock WebSocket server
+- npm or yarn
 
 ### Installation
 
-1. **Clone the repository**
+1. Clone the repository
    ```bash
    git clone https://github.com/JudeScarbrough/Mirar-Trade-Viewer.git
    cd Mirar-Trade-Viewer
    ```
 
-2. **Install Node.js dependencies**
+2. Install Node.js dependencies
    ```bash
    npm install
    ```
 
-3. **Install Python dependencies** (optional, for mock server)
+3. Install Python dependencies (optional, for mock server)
    ```bash
    pip install -r python/requirements.txt
    ```
 
 ### Running the Application
 
-1. **Start the main application**
+1. Start the main application
    ```bash
    npm run dev
    ```
    This starts the Express backend and Vite dev server on `http://localhost:5173`
 
-2. **Start the mock WebSocket server** (optional, for testing)
+2. Start the mock WebSocket server (optional, for testing)
    ```bash
    python python/mock_trades.py
    ```
    This starts a WebSocket server at `ws://localhost:8765` that simulates trading updates
 
-3. **Open your browser**
-   Navigate to `http://localhost:5173` and start monitoring positions!
+3. Open your browser to `http://localhost:5173` and start monitoring positions
 
----
-
-## 🏗️ Architecture
+## Architecture
 
 ### Technology Stack
 
 **Frontend:**
-- React 18 - UI framework
-- Vite - Build tool and dev server
-- Modern CSS with custom styling
+- React 18 - Modern UI framework
+- Vite - Fast build tool and development server
+- Custom CSS with modern styling
 
 **Backend:**
 - Express.js - REST API server
-- Better-SQLite3 - High-performance SQLite database
+- Better-SQLite3 - High-performance SQLite database driver
 - WebSocket (ws) - WebSocket client for real-time data
 
 **Database:**
@@ -133,42 +93,23 @@
 
 ### System Architecture
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Web Browser (React)                   │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
-│  │ Open         │  │ Closed       │  │ Filters      │  │
-│  │ Positions    │  │ Positions    │  │ & Controls   │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  │
-└───────────────────────┬─────────────────────────────────┘
-                        │ HTTP/REST API
-┌───────────────────────▼─────────────────────────────────┐
-│              Express Server (Node.js)                     │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
-│  │ API Routes   │  │ WebSocket    │  │ Database     │  │
-│  │              │  │ Handler      │  │ Manager      │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  │
-└───────────────────────┬─────────────────────────────────┘
-                        │ WebSocket
-┌───────────────────────▼─────────────────────────────────┐
-│         External Trading Data Source (WebSocket)         │
-└─────────────────────────────────────────────────────────┘
-```
+The application follows a client-server architecture with WebSocket integration:
+
+- **Frontend (React)**: Displays positions, handles filtering, and manages WebSocket connections
+- **Backend (Express)**: Provides REST API endpoints and manages WebSocket connections to external data sources
+- **Database (SQLite)**: Persists position data with automatic schema management
+- **WebSocket**: Real-time bidirectional communication with trading data sources
 
 ### Data Flow
 
-1. **WebSocket Connection**: Client connects to external WebSocket server
-2. **Message Reception**: Backend receives position updates (open, update, close, price_update)
-3. **Database Storage**: Positions are stored in SQLite with proper indexing
-4. **API Requests**: Frontend polls API endpoints for position data
-5. **Real-Time Updates**: WebSocket messages trigger immediate UI refreshes
-6. **Client-Side Filtering**: Filters are applied in the browser for instant results
+1. WebSocket Connection: Client connects to external WebSocket server
+2. Message Reception: Backend receives position updates (open, price_update, update, close)
+3. Database Storage: Positions are stored in SQLite with proper indexing
+4. API Requests: Frontend polls API endpoints for position data
+5. Real-Time Updates: WebSocket messages trigger immediate UI refreshes
+6. Client-Side Filtering: Filters are applied in the browser for instant results
 
----
-
-## 📚 Documentation
-
-### Project Structure
+## Project Structure
 
 ```
 mirar/
@@ -199,32 +140,20 @@ mirar/
 └── README.md             # This file
 ```
 
-### Component Architecture
-
-- **App.jsx**: Main application container, manages WebSocket connection state
-- **Header**: Navigation and connection controls
-- **OpenPositions**: Displays and filters open trading positions
-- **ClosedPositions**: Displays and filters closed trading positions
-- **Filters**: Multi-select dropdown filtering system
-- **WebSocketControls**: Connection management UI
-- **DatabaseControls**: Database management UI
-
----
-
-## 🔌 API Reference
+## API Reference
 
 ### REST Endpoints
 
 #### Get Open Positions
 ```http
-GET /api/positions/open
+GET /api/positions/open?category=forex&category=crypto&asset=BTC
 ```
 
 **Query Parameters:**
-- `category` (array): Filter by categories
-- `asset` (array): Filter by assets
-- `base` (array): Filter by base currencies
-- `direction` (array): Filter by directions (long/short)
+- `category` (array): Filter by categories (e.g., crypto, forex, stocks)
+- `asset` (array): Filter by assets (e.g., BTC, ETH, EUR)
+- `base` (array): Filter by base currencies (e.g., USDT, USD)
+- `direction` (array): Filter by directions (long, short)
 
 **Response:**
 ```json
@@ -249,7 +178,7 @@ GET /api/positions/open
 
 #### Get Closed Positions
 ```http
-GET /api/positions/closed
+GET /api/positions/closed?category=crypto&direction=long
 ```
 
 **Query Parameters:** Same as open positions
@@ -303,11 +232,11 @@ Content-Type: application/json
 POST /api/websocket/disconnect
 ```
 
----
-
-## 📡 WebSocket Protocol
+## WebSocket Protocol
 
 ### Message Types
+
+The application expects WebSocket messages in JSON format with the following structure:
 
 #### Open Position
 ```json
@@ -360,14 +289,49 @@ POST /api/websocket/disconnect
 ### Message Field Details
 
 - **type**: Message type (`open`, `price_update`, `update`, `close`)
-- **timestamp**: ISO 8601 timestamp (UTC)
+- **timestamp**: ISO 8601 timestamp (UTC) - optional but recommended
 - **position_id**: Unique identifier for the position
 - **fees**: Optional field, defaults to 0 if not provided
 - **entry_fees/exit_fees**: Optional specific fee fields
 
----
+## Usage Guide
 
-## 💻 Development
+### Connecting to a WebSocket Server
+
+1. Click the **WebSocket** button in the header
+2. Enter your WebSocket URL (e.g., `ws://localhost:8765`)
+3. Click **Connect** and monitor the connection status indicator
+4. The application will automatically handle reconnection attempts on failure
+
+### Filtering Positions
+
+1. Use the dropdown filters for **Category**, **Asset**, **Base**, or **Direction**
+2. Select multiple options using checkboxes
+3. Filters are applied instantly using client-side filtering
+4. Click **Clear** in any dropdown to remove that filter type
+5. Filter options are dynamically generated based on available positions
+
+### Viewing Position Details
+
+Each position card displays:
+- **Trading Pair**: Asset and base currency (e.g., BTC/USDT)
+- **Direction Badge**: Long (green) or Short (red) indicator
+- **PnL**: Real-time unrealized profit/loss for open positions, final PnL for closed
+- **Entry Price**: Initial entry price
+- **Current/Close Price**: Current market price (open) or closing price (closed)
+- **Quantity**: Position size
+- **Fees**: Entry and exit fees displayed separately
+- **Duration**: Time in position for closed positions
+- **Timestamps**: Entry and exit times
+
+### Managing the Database
+
+1. Click the **Database** button in the header
+2. Click **Clear Database** to remove all positions
+3. Confirm the action in the popup dialog
+4. The interface will refresh automatically after clearing
+
+## Development
 
 ### Available Scripts
 
@@ -386,8 +350,6 @@ npm start
 ```
 
 ### Database Schema
-
-The application uses SQLite with the following schema:
 
 ```sql
 CREATE TABLE positions (
@@ -411,56 +373,22 @@ CREATE TABLE positions (
 );
 ```
 
-### Environment Variables
+### Configuration
 
-Currently, the application uses default ports:
-- **Frontend/Backend**: `5173`
-- **Mock WebSocket Server**: `8765`
+**Default Ports:**
+- Frontend/Backend: `5173`
+- Mock WebSocket Server: `8765`
 
 To change these, modify:
 - `server/server.js` - Backend port
 - `python/mock_trades.py` - WebSocket server port
 
----
+**Database Location:**
+- SQLite database: `data/data.db`
+- Automatically created on first run
+- Can be reset via UI or by deleting the file
 
-## 🎯 Usage Guide
-
-### Connecting to a WebSocket Server
-
-1. Click the **WebSocket** button in the header
-2. Enter your WebSocket URL (e.g., `ws://localhost:8765`)
-3. Click **Connect**
-4. Monitor the connection status indicator
-
-### Filtering Positions
-
-1. Use the **Category**, **Asset**, **Base**, or **Direction** dropdowns
-2. Select multiple options using checkboxes
-3. Filters are applied instantly (client-side)
-4. Click **Clear** in any dropdown to remove filters
-
-### Viewing Position Details
-
-Each position card displays:
-- **Asset/Base**: Trading pair (e.g., BTC/USDT)
-- **Direction**: Long (green) or Short (red) badge
-- **PnL**: Real-time profit/loss (open positions) or final PnL (closed positions)
-- **Entry Price**: Initial entry price
-- **Current/Close Price**: Current market price or closing price
-- **Quantity**: Position size
-- **Fees**: Entry and exit fees
-- **Duration**: Time in position (closed positions)
-- **Timestamps**: Entry and exit times
-
-### Managing the Database
-
-1. Click the **Database** button in the header
-2. Click **Clear Database** to remove all positions
-3. Confirm the action in the popup dialog
-
----
-
-## 🧪 Testing with Mock Data
+## Testing with Mock Data
 
 The included Python mock server simulates realistic trading scenarios:
 
@@ -470,72 +398,46 @@ python python/mock_trades.py
 
 Features:
 - Random position creation (open messages)
-- Live price updates (price_update messages)
+- Live price updates (price_update messages) with ±10% variation
 - Position updates (quantity changes)
 - Position closures (close messages)
 - Multiple asset categories (crypto, forex, stocks)
-- Realistic price variations
+- Realistic price variations and timing
 
----
+## Troubleshooting
 
-## 🔧 Configuration
-
-### Customizing Filter Options
-
-Filter options are automatically generated from existing positions in the database. To add new categories/assets, simply ensure they are included in WebSocket messages.
-
-### Styling
-
-The application uses CSS modules and custom styling. Key style files:
-- `src/styles/app.css` - Global application styles
-- `src/components/Positions.css` - Position card styles
-- `src/components/Filters.css` - Filter dropdown styles
-- `src/components/Header.css` - Header and controls styles
-
-### Database Location
-
-The SQLite database is stored at `data/data.db`. To reset:
-- Delete the file and restart the application, or
-- Use the "Clear Database" button in the UI
-
----
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Port already in use**
+### Port Already in Use
 - Change the port in `server/server.js` (default: 5173)
 - Or kill the process using the port
 
-**WebSocket connection fails**
+### WebSocket Connection Fails
 - Verify the WebSocket server is running
 - Check the URL format (must start with `ws://` or `wss://`)
 - Check firewall settings
+- Review browser console for connection errors
 
-**Database errors**
-- Delete `data/data.db` and restart
+### Database Errors
+- Delete `data/data.db` and restart the application
 - Check file permissions on the `data/` directory
+- Ensure SQLite is properly installed
 
-**Python mock server not starting**
-- Ensure Python 3.8+ is installed
+### Python Mock Server Not Starting
+- Ensure Python 3.8+ is installed: `python --version`
 - Install dependencies: `pip install -r python/requirements.txt`
 - Check if port 8765 is available
+- Verify Python is in your system PATH
 
-**No positions showing**
-- Verify WebSocket connection is established
+### No Positions Showing
+- Verify WebSocket connection is established (check header indicator)
 - Check browser console for errors
 - Ensure WebSocket server is sending valid messages
+- Verify database contains data: check `data/data.db`
 
----
+## License
 
-## 📝 License
+This project is licensed under the MIT License.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
@@ -545,30 +447,13 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
----
-
-## 📞 Support
+## Support
 
 For issues, questions, or contributions:
 - Open an issue on [GitHub](https://github.com/JudeScarbrough/Mirar-Trade-Viewer/issues)
-- Check the documentation above
-- Review the code comments for implementation details
+- Review the documentation above
+- Check code comments for implementation details
 
 ---
 
-## 🙏 Acknowledgments
-
-- Built with [React](https://reactjs.org/)
-- Powered by [Vite](https://vitejs.dev/)
-- Backend with [Express](https://expressjs.com/)
-- Database with [SQLite](https://www.sqlite.org/)
-
----
-
-<div align="center">
-
-**Made with ❤️ for traders and analysts**
-
-[⭐ Star this repo](https://github.com/JudeScarbrough/Mirar-Trade-Viewer) if you find it useful!
-
-</div>
+Built with React, Express, and WebSocket technology.
